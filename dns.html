@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet DNS BIND9 - Portfolio SISR</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: auto; padding: 20px; background: #f4f4f4; }
+        header { background: #2c3e50; color: white; padding: 1rem; text-align: center; border-radius: 8px; }
+        .container { background: white; padding: 20px; margin-top: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h2 { color: #2980b9; border-bottom: 2px solid #2980b9; padding-bottom: 5px; }
+        code { background: #e8e8e8; padding: 2px 5px; border-radius: 4px; font-family: 'Courier New', Courier, monospace; }
+        .config-box { background: #2d2d2d; color: #f8f8f2; padding: 15px; border-left: 5px solid #66d9ef; overflow-x: auto; border-radius: 5px; }
+        .nav-link { display: inline-block; margin-top: 20px; text-decoration: none; color: #2980b9; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Installation et Configuration d'un serveur DNS BIND9</h1>
+    <p>Option SISR - Réalisations Professionnelles</p>
+</header>
+
+<div class="container">
+    <a href="index.html" class="nav-link">&larr; Retour à l'accueil</a>
+
+    <h2>1. Contexte du projet</h2>
+    <p>Dans le cadre de la gestion d'un parc informatique, j'ai mis en place un service de résolution de noms (DNS) pour permettre aux serveurs et clients d'un réseau local de communiquer via des noms de domaine (FQDN) au lieu des adresses IP.</p>
+
+    <h2>2. Infrastructure Mise en Œuvre</h2>
+    <ul>
+        <li><strong>Serveur :</strong> Debian 12 (IP : <code>192.168.1.10</code>)</li>
+        <li><strong>Service :</strong> BIND9</li>
+        <li><strong>Domaine :</strong> <code>gsb.lan</code></li>
+    </ul>
+
+    
+
+    <h2>3. Configuration Réalisée</h2>
+    <p>J'ai configuré la zone directe pour la résolution des noms en adresses IP. Voici un extrait de mon fichier de zone :</p>
+    
+    <div class="config-box">
+        <pre>
+; Extrait du fichier /etc/bind/db.gsb.lan
+$TTL    604800
+@       IN      SOA     ns1.gsb.lan. root.gsb.lan. (
+                              2         ; Serial
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+;
+@       IN      NS      ns1.gsb.lan.
+ns1     IN      A       192.168.1.10
+srv-web IN      A       192.168.1.20
+        </pre>
+    </div>
+
+    <h2>4. Tests de validation</h2>
+    <p>Pour valider le fonctionnement, j'ai utilisé la commande <code>dig</code> depuis un poste client. Le serveur répond correctement avec l'adresse IP associée au nom d'hôte.</p>
+    <p><em>[Capture d'écran de la commande dig srv-web.gsb.lan]</em></p>
+
+    <h2>5. Compétences validées (Référentiel BTS SIO)</h2>
+    <ul>
+        <li><strong>B1.3 :</strong> Mise en œuvre d'un service.</li>
+        <li><strong>B3.3 :</strong> Gestion des identités et des accès (via la résolution de noms).</li>
+    </ul>
+</div>
+
+</body>
+</html>
